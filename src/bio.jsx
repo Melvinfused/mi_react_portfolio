@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import LinkedinBoxFillIcon from "remixicon-react/LinkedinBoxFillIcon";
+import MailFillIcon from "remixicon-react/MailFillIcon";
 import "./bio.css";
 import portfolioData from "./data/portfolio.json";
+import resumePdf from "./assets/Resume/Melvin_Francy_Resume.pdf";
 
 const useScramble = (text, speed = 40, delay = 100) => {
   const [display, setDisplay] = useState("");
@@ -36,25 +38,27 @@ const useScramble = (text, speed = 40, delay = 100) => {
   return display;
 };
 
+// eslint-disable-next-line react/prop-types
 const ScrambleText = ({ children, speed = 40, delay = 100 }) => {
   const scrambled = useScramble(children, speed, delay);
   return <>{scrambled}</>;
 };
 
-// Use data from portfolio.json
 const bioData = portfolioData.bio;
 
 const Bio = () => {
   const [githubUser, setGithubUser] = useState(null);
 
   useEffect(() => {
-    fetch('https://api.github.com/users/Melvinfused')
-      .then(res => res.json())
-      .then(data => setGithubUser(data))
-      .catch(err => console.error("Error fetching GitHub user:", err));
+    fetch("https://api.github.com/users/Melvinfused")
+      .then((res) => res.json())
+      .then((data) => setGithubUser(data))
+      .catch((err) => console.error("Error fetching GitHub user:", err));
   }, []);
 
-  const linkedinProfile = bioData.profiles.find(p => p.name.toLowerCase() === 'linkedin');
+  const linkedinProfile = bioData.profiles.find((p) => p.name.toLowerCase() === "linkedin");
+  const emailProfile = bioData.profiles.find((p) => p.name.toLowerCase() === "email");
+  const githubProfile = bioData.profiles.find((p) => p.name.toLowerCase() === "github");
 
   return (
     <div className="container">
@@ -64,33 +68,88 @@ const Bio = () => {
         <p>{bioData.intro1}</p>
         <p>{bioData.intro2}</p>
 
-        <div className="section-title">
-          <ScrambleText>Résumé</ScrambleText>
-        </div>
-        {bioData.resumeUrl ? (
-          <div className="resume-section">
-            <a href={bioData.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-download-resume">
-              View Résumé
-            </a>
-            <a href={bioData.resumeUrl} download="Melvin_Francy_Résumé.pdf" className="btn-download-resume">
-              Download PDF
-            </a>
-          </div>
-        ) : (
-          <p style={{ color: '#ccc', fontStyle: 'italic', fontSize: '0.9em' }}>No résumé available.</p>
+        {bioData.experience && bioData.experience.length > 0 && (
+          <>
+            <div className="section-title">
+              <ScrambleText>Experience</ScrambleText>
+            </div>
+            <div className="experience-list">
+              {bioData.experience.map((exp, i) => (
+                <div key={i} className="experience-item">
+                  <div className="experience-header">
+                    <strong>{exp.role}</strong> — {exp.company}
+                  </div>
+                  <div className="date-text experience-period">{exp.period}</div>
+                  <ul className="experience-bullets">
+                    {exp.highlights.map((item, j) => (
+                      <li key={j}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {bioData.hardware && bioData.hardware.length > 0 && (
+          <>
+            <div className="section-title">
+              <ScrambleText>Hardware &amp; Systems</ScrambleText>
+            </div>
+            <ul className="skills-list">
+              {bioData.hardware.map((item, i) => (
+                <li key={i}>• {item}</li>
+              ))}
+            </ul>
+          </>
         )}
 
         <div className="section-title">
-          <ScrambleText>Profiles</ScrambleText>
+          <ScrambleText>Résumé</ScrambleText>
+        </div>
+        <div className="resume-section">
+          <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="btn-download-resume">
+            View Résumé
+          </a>
+          <a href={resumePdf} download="Melvin_Francy_Resume.pdf" className="btn-download-resume">
+            Download PDF
+          </a>
+        </div>
+
+        <div className="section-title">
+          <ScrambleText>Contact &amp; Profiles</ScrambleText>
         </div>
 
         <div className="profiles-grid">
-          {githubUser && (
-            <a href={githubUser.html_url} target="_blank" rel="noopener noreferrer" className="profile-widget">
-              <img src={githubUser.avatar_url} alt="GitHub Avatar" className="profile-avatar" />
+          {emailProfile && (
+            <a href={emailProfile.url} className="profile-widget">
+              <div className="profile-avatar email-icon-wrapper">
+                <MailFillIcon size={32} color="#fff" />
+              </div>
               <div className="profile-info">
-                <span className="profile-name"><ScrambleText>{githubUser.login}</ScrambleText></span>
-                <span className="profile-bio">{githubUser.bio || "Software Developer"}</span>
+                <span className="profile-name"><ScrambleText>Email</ScrambleText></span>
+                <span className="profile-bio">{emailProfile.label}</span>
+              </div>
+            </a>
+          )}
+
+          {githubProfile && (
+            <a
+              href={githubUser?.html_url || githubProfile.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="profile-widget"
+            >
+              {githubUser?.avatar_url ? (
+                <img src={githubUser.avatar_url} alt="GitHub Avatar" className="profile-avatar" />
+              ) : (
+                <div className="profile-avatar email-icon-wrapper">GH</div>
+              )}
+              <div className="profile-info">
+                <span className="profile-name">
+                  <ScrambleText>{githubUser?.login || "Melvinfused"}</ScrambleText>
+                </span>
+                <span className="profile-bio">{githubUser?.bio || "GitHub Profile"}</span>
               </div>
             </a>
           )}
@@ -108,11 +167,11 @@ const Bio = () => {
           )}
         </div>
 
-        <div className="section-title" style={{ marginTop: '25px' }}>
+        <div className="section-title" style={{ marginTop: "25px" }}>
           <ScrambleText>Git Contributions</ScrambleText>
         </div>
         <div className="heatmap-container">
-          <a href={githubUser ? githubUser.html_url : "https://github.com/Melvinfused"} target="_blank" rel="noopener noreferrer">
+          <a href={githubUser?.html_url || "https://github.com/Melvinfused"} target="_blank" rel="noopener noreferrer">
             <img
               className="heatmap-img"
               src="https://ghchart.rshah.org/00ffcc/Melvinfused"
@@ -122,7 +181,7 @@ const Bio = () => {
         </div>
 
         <div className="section-title">
-          <ScrambleText>Education and Training</ScrambleText>
+          <ScrambleText>Education</ScrambleText>
         </div>
         {bioData.education.map((edu, i) => (
           <p key={i}>
@@ -138,15 +197,6 @@ const Bio = () => {
         <ul className="languages-list">
           {bioData.languages.map((lang, i) => (
             <li key={i}><span className="lang-name">{lang.name}</span> - {lang.level}</li>
-          ))}
-        </ul>
-
-        <div className="section-title">
-          <ScrambleText>Skills</ScrambleText>
-        </div>
-        <ul className="skills-list">
-          {bioData.skills.map((skill, i) => (
-            <li key={i}><strong>{skill}</strong></li>
           ))}
         </ul>
       </div>

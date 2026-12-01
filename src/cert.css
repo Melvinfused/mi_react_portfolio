@@ -96,4 +96,17 @@
   .skill-badge:hover {
       transform: scale(1.05);
   }
+
+  .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8em;
+      line-height: 1.3;
+  }
   

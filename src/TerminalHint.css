@@ -1,0 +1,81 @@
+.terminal-hint {
+  margin-top: 1.3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  min-height: 1.4em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.terminal-hint-prompt {
+  color: #47ffdd;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.terminal-hint-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.terminal-hint-cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  background-color: #47ffdd;
+  vertical-align: text-bottom;
+  flex-shrink: 0;
+}
+
+.terminal-hint-cursor.is-blinking {
+  animation: terminalCursorBlink 1s steps(1, end) infinite;
+}
+
+@keyframes terminalCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-hint-static {
+  margin-top: 1.3em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.terminal-hint-static-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .terminal-hint {
+    font-size: 0.82rem;
+  }
+}

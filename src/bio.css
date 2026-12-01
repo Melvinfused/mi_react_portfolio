@@ -155,6 +155,50 @@ h1 {
   justify-content: center;
 }
 
+.email-icon-wrapper {
+  background: rgba(15, 92, 99, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Experience list */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.experience-item {
+  background: rgba(10, 10, 10, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.experience-header {
+  font-size: 1.02em;
+  color: #fff;
+}
+
+.experience-period {
+  font-size: 0.88em;
+  margin-top: 3px;
+  margin-bottom: 8px;
+}
+
+.experience-bullets {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.experience-bullets li {
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .profile-widget:hover .profile-avatar {
   border-color: rgba(255, 255, 255, 0.4);
 }

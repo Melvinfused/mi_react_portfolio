@@ -21,6 +21,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
+  transform: scale(calc(1 + var(--bgm-pulse, 0) * 0.14));
+  filter: brightness(calc(1 + var(--bgm-pulse, 0) * 0.55));
 }
 
 /* Wrapper for indicators */

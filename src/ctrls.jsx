@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Certs from "./cert.jsx";
 import Projkts from "./projects.jsx";
 import { motion } from "framer-motion";
@@ -7,19 +7,21 @@ import { useSwipeable } from "react-swipeable";
 import "./ctrls.css";
 import Bio from "./bio.jsx";
 import BgSound from "./bgsound";
-import PowerEdit from "./PowerEdit.jsx";
-import { EditProvider } from "./EditContext.jsx";
-import clickSound from "./assets/Sounds/click.mp3";
-import HomeSound from "./assets/Sounds/Hclick.mp3";
+import TerminalHint from "./TerminalHint.jsx";
+import selectSound from "./assets/Sounds/Select.mp3";
+import homeSound from "./assets/Sounds/Home.mp3";
+import { duckBgmForUiSound } from "./audioPulse.js";
 
 const playClickSound = () => {
-  const audio = new Audio(clickSound);
-  audio.play();
+  duckBgmForUiSound();
+  const audio = new Audio(selectSound);
+  audio.play().catch(() => {});
 };
 
 const playHomeSound = () => {
-  const audio = new Audio(HomeSound);
-  audio.play();
+  duckBgmForUiSound();
+  const audio = new Audio(homeSound);
+  audio.play().catch(() => {});
 };
 
 
@@ -80,16 +82,42 @@ const Projects = () => (
   </motion.div>
 );
 
+const DESKTOP_MEDIA_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+const subscribeDesktop = (onStoreChange) => {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mql = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  if (mql.addEventListener) {
+    mql.addEventListener("change", onStoreChange);
+    return () => mql.removeEventListener("change", onStoreChange);
+  }
+  if (mql.addListener) {
+    mql.addListener(onStoreChange);
+    return () => mql.removeListener(onStoreChange);
+  }
+  return () => {};
+};
+
+const getDesktopSnapshot = () => {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+};
+
 const CtrlPanelLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [showCube, setShowCube] = useState(true);
+  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, () => false);
 
   const routes = ["/", "/about-me", "/certifications", "/projects"];
   const currentIndex = routes.indexOf(location.pathname);
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => {
+      if (isDesktop) return;
       const next = currentIndex + 1;
       if (next < routes.length) {
         routes[next] === "/" ? playHomeSound() : playClickSound(); // play correct sound
@@ -97,29 +125,31 @@ const CtrlPanelLayout = () => {
       }
     },
     onSwipedRight: () => {
+      if (isDesktop) return;
       const prev = currentIndex - 1;
       if (prev >= 0) {
         routes[prev] === "/" ? playHomeSound() : playClickSound(); // play correct sound
         navigate(routes[prev]);
       }
     },
-    trackMouse: true,
+    trackMouse: false,
   });
 
 
 
 
   const scrambledName = useScramble("Melvin Francy", 45, 400);
-  const scrambledRole = useScramble("Tech Enthusiast & Developer", 30, 500);
+  const scrambledRole = useScramble("Tech Enthusiast | Linux", 30, 500);
 
   return (
-    <div className="container" {...swipeHandlers}>
+    <div className="container" {...(isDesktop ? {} : swipeHandlers)}>
 
       <div className="left-section">
         {location.pathname === "/" && (
           <>
             <h1 className="name fade-in">{scrambledName}</h1>
             <p className="role fade-in">{scrambledRole}</p>
+            <TerminalHint />
           </>
         )}
 
@@ -156,7 +186,6 @@ const CtrlPanelLayout = () => {
           <Route path="/about-me" element={<AboutMe />} />
           <Route path="/certifications" element={<Certifications />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/power-edit" element={<PowerEdit />} />
         </Routes>
       </div>
     </div>
@@ -165,9 +194,7 @@ const CtrlPanelLayout = () => {
 
 const CtrlPanel = () => (
   <Router>
-    <EditProvider>
-      <CtrlPanelLayout />
-    </EditProvider>
+    <CtrlPanelLayout />
   </Router>
 );
 

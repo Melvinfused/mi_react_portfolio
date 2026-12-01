@@ -1,7 +1,5 @@
-import React from "react";
 import CtrlPanel from "./ctrls.jsx";
-import Bg from "./bg.jsx";
-import "./editmode.css";
+import BackgroundSwitcher from "./BackgroundSwitcher.jsx";
 
 const App = () => {
   return (
@@ -19,7 +17,7 @@ const App = () => {
           <feBlend mode="screen" in="rg" in2="blue_shifted" result="rgb" />
         </filter>
       </svg>
-      <Bg />
+      <BackgroundSwitcher />
       <CtrlPanel />
     </>
   );

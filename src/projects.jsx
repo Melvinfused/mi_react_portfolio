@@ -74,7 +74,7 @@ const Projkts = () => {
         <h1><ScrambleText>Projects</ScrambleText></h1><br />
         
         {projectsData.length === 0 && (
-          <p>No projects found. Add some using Power Edit!</p>
+          <p>No projects found.</p>
         )}
 
         {projectsData.map((project, i) => (
