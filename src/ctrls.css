@@ -389,8 +389,8 @@ nav ul li a {
 
   .container {
     flex: 1;
-    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-    /* room above fixed bottom nav */
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    /* room above fixed bottom nav + browser bottom bar */
   }
 
   .card,
@@ -411,7 +411,7 @@ nav ul li a {
 
   nav {
     position: fixed;
-    bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     left: 0;
     right: 0;
     width: 100%;
