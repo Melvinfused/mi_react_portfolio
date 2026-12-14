@@ -92,7 +92,7 @@ h1 {
 @media (max-width: 768px) {
   .container {
     width: 95vw;
-    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(136px + env(safe-area-inset-bottom, 0px));
   }
 
   .card {
