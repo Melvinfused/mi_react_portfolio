@@ -91,19 +91,6 @@ const Bio = () => {
           </>
         )}
 
-        {bioData.hardware && bioData.hardware.length > 0 && (
-          <>
-            <div className="section-title">
-              <ScrambleText>Hardware &amp; Systems</ScrambleText>
-            </div>
-            <ul className="skills-list">
-              {bioData.hardware.map((item, i) => (
-                <li key={i}>• {item}</li>
-              ))}
-            </ul>
-          </>
-        )}
-
         <div className="section-title">
           <ScrambleText>Résumé</ScrambleText>
         </div>

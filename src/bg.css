@@ -21,8 +21,6 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  transform: scale(calc(1 + var(--bgm-pulse, 0) * 0.14));
-  filter: brightness(calc(1 + var(--bgm-pulse, 0) * 0.55));
 }
 
 /* Wrapper for indicators */
@@ -110,6 +108,20 @@ html, body {
 .indicator:nth-child(10){ animation-delay: 1.8s, 1.8s; }
 
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .indicator-wrapper {
+    width: 96%;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .indicator {
+    flex: 1;
+    width: auto;
+    max-width: 3cm;
+  }
+}
+
 @media (max-width: 768px) {
   .background {
     display: flex;
@@ -141,7 +153,7 @@ html, body {
     left: 50%;
     transform-origin: top center;
     animation: mobileFade 6s ease-in-out infinite,
-               mobileColorCycle 8s linear infinite,
+               mobileColorCycle 26s linear infinite,
                fanSwing 3s ease-in-out infinite;
 
                 /* existing styles... */
@@ -186,10 +198,11 @@ html, body {
 
   @keyframes mobileColorCycle {
     0%    { background-color: cyan; }
-    20%   { background-color: hotpink; }
-    40%   { background-color: magenta; }
-    60%   { background-color: purple; }
-    80%   { background-color: blueviolet; }
+    16%   { background-color: #47ffdd; }
+    33%   { background-color: #2979ff; }
+    50%   { background-color: hotpink; }
+    67%   { background-color: magenta; }
+    84%   { background-color: blueviolet; }
     100%  { background-color: cyan; }
   }
 }

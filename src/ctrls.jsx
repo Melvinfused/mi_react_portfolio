@@ -107,6 +107,39 @@ const getDesktopSnapshot = () => {
   return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
 };
 
+const isTouchCapable = () => {
+  if (typeof window === "undefined") return false;
+  return (
+    "ontouchstart" in window ||
+    navigator.maxTouchPoints > 0 ||
+    Boolean(window.matchMedia?.("(pointer: coarse)").matches)
+  );
+};
+
+const shouldIgnoreSwipe = (eventData, isDesktop) => {
+  if (isDesktop || !isTouchCapable()) return true;
+  const ev = eventData?.event;
+  if (!ev) return true;
+
+  if (ev.pointerType && ev.pointerType !== "touch") return true;
+  if (!ev.pointerType && ev.type && !ev.type.startsWith("touch")) return true;
+
+  let el = ev.target instanceof Element ? ev.target : null;
+  while (el && el !== ev.currentTarget) {
+    if (el.classList?.contains("heatmap-container") || el.classList?.contains("badges-slider")) {
+      return true;
+    }
+    if (el.scrollWidth > el.clientWidth + 1) {
+      const overflowX = window.getComputedStyle(el).overflowX;
+      if (overflowX === "auto" || overflowX === "scroll") {
+        return true;
+      }
+    }
+    el = el.parentElement;
+  }
+  return false;
+};
+
 const CtrlPanelLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -116,16 +149,16 @@ const CtrlPanelLayout = () => {
   const currentIndex = routes.indexOf(location.pathname);
 
   const swipeHandlers = useSwipeable({
-    onSwipedLeft: () => {
-      if (isDesktop) return;
+    onSwipedLeft: (eventData) => {
+      if (shouldIgnoreSwipe(eventData, isDesktop)) return;
       const next = currentIndex + 1;
       if (next < routes.length) {
         routes[next] === "/" ? playHomeSound() : playClickSound(); // play correct sound
         navigate(routes[next]);
       }
     },
-    onSwipedRight: () => {
-      if (isDesktop) return;
+    onSwipedRight: (eventData) => {
+      if (shouldIgnoreSwipe(eventData, isDesktop)) return;
       const prev = currentIndex - 1;
       if (prev >= 0) {
         routes[prev] === "/" ? playHomeSound() : playClickSound(); // play correct sound
@@ -133,6 +166,7 @@ const CtrlPanelLayout = () => {
       }
     },
     trackMouse: false,
+    trackTouch: true,
   });
 
 

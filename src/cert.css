@@ -109,4 +109,42 @@
       font-size: 0.8em;
       line-height: 1.3;
   }
+
+  .skill-badge-custom {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: transform 0.2s ease;
+  }
+
+  .skill-badge-custom:hover {
+      transform: scale(1.05);
+  }
+
+  .skill-badge-custom.brand-aws {
+      background: #232f3e;
+      border: 1px solid rgba(255, 153, 0, 0.45);
+  }
+
+  .skill-badge-custom.brand-azure {
+      background: #004e8c;
+      border: 1px solid rgba(80, 230, 255, 0.45);
+  }
+
+  .skill-badge-custom.brand-dozzle {
+      background: #0c2b2e;
+      border: 1px solid rgba(71, 255, 221, 0.45);
+  }
+
+  .brand-svg {
+      flex-shrink: 0;
+  }
   

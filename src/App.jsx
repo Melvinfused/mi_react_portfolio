@@ -1,5 +1,10 @@
+import { lazy, Suspense } from "react";
 import CtrlPanel from "./ctrls.jsx";
 import BackgroundSwitcher from "./BackgroundSwitcher.jsx";
+
+const AudioTuningPanel = import.meta.env.DEV
+  ? lazy(() => import("./AudioTuningPanel.jsx"))
+  : null;
 
 const App = () => {
   return (
@@ -19,6 +24,11 @@ const App = () => {
       </svg>
       <BackgroundSwitcher />
       <CtrlPanel />
+      {AudioTuningPanel && (
+        <Suspense fallback={null}>
+          <AudioTuningPanel />
+        </Suspense>
+      )}
     </>
   );
 };

@@ -294,6 +294,53 @@ nav ul li a {
   }
 }
 
+.sound-toggle-nav {
+  color: rgb(89, 155, 153);
+  animation: textColorShift 5s infinite alternate ease-in-out;
+  transition: color 0.3s, transform 0.2s ease;
+}
+
+.sound-toggle-nav:hover {
+  animation: none !important;
+  color: #47ffdd;
+}
+
+@keyframes textColorShift {
+  0% {
+    color: rgb(89, 155, 153);
+  }
+
+  50% {
+    color: rgb(128, 0, 128);
+  }
+
+  100% {
+    color: rgb(89, 155, 153);
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .dot-link {
+    animation: none;
+    background-color: var(--bg-dot-color, #47ffdd);
+    transition: background-color 0.25s linear, transform 0.2s ease;
+  }
+
+  .dot-link:hover {
+    background-color: #ffffff;
+  }
+
+  .sound-toggle-nav {
+    animation: none;
+    color: var(--bg-dot-color, #47ffdd);
+    transition: color 0.25s linear, transform 0.2s ease;
+  }
+
+  .sound-toggle-nav:hover {
+    color: #ffffff;
+  }
+}
+
 
 /* Responsive tweaks */
 @media (max-width: 1024px) {
@@ -335,21 +382,15 @@ nav ul li a {
 
   body {
     overflow: auto;
+    height: 100vh;
+    height: 100dvh;
     /* allow scrolling */
   }
 
   .container {
     flex: 1;
-    padding-bottom: 40px;
-    /* small gap above nav */
-  }
-
-  nav {
-    position: relative;
-    margin-top: auto;
-    background-color: black;
-    /* optional */
-    padding: 60px 0;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    /* room above fixed bottom nav */
   }
 
   .card,
@@ -370,14 +411,24 @@ nav ul li a {
 
   nav {
     position: fixed;
-    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 12px));
     left: 0;
-    right: auto;
+    right: 0;
     width: 100%;
+    padding: 8px 12px;
     z-index: 999;
     background: transparent;
     display: flex;
     justify-content: center;
+  }
+
+  nav ul {
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
+  nav ul li a {
+    font-size: 0.98em;
   }
 
   .name {

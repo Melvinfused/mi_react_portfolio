@@ -100,11 +100,11 @@ const BgSound = () => {
     <button
       onClick={toggleSound}
       aria-label={isPlaying ? "Pause Background Sound" : "Play Background Sound"}
+      className="sound-toggle-nav"
       style={{
         background: "none",
         border: "none",
         cursor: "pointer",
-        color: "white",
         fontSize: "1.1rem",
         display: "flex",
         alignItems: "center",
@@ -112,7 +112,8 @@ const BgSound = () => {
         height: "24px",
         width: "24px",
         padding: "0",
-        margin: "0.5rem auto",
+        margin: "0",
+        lineHeight: "1",
         outline: "none",
         boxShadow: "none"
       }}

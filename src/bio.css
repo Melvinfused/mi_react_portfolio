@@ -92,7 +92,7 @@ h1 {
 @media (max-width: 768px) {
   .container {
     width: 95vw;
-    bottom: 70px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
 
   .card {
@@ -234,6 +234,7 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   overflow-x: auto;
+  touch-action: pan-x pan-y;
   text-align: center;
   transition: all 0.3s ease;
 }

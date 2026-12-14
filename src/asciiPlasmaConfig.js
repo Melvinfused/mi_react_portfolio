@@ -1,13 +1,32 @@
 /**
- * Configuration for the desktop-only ASCII Plasma WebGL background.
- * Edit these values to tune the appearance and animation.
+ * Configuration for the desktop-only ASCII Generative WebGL background.
+ * Edit these values to tune pattern timing, color palettes, and rendering.
  */
 export const ASCII_PLASMA_CONFIG = {
-  // 1-4 color stops from dim to bright, matched to the portfolio theme
-  colors: ['#16102b', '#0f5c63', '#47ffdd', '#c7fff4'],
+  // Pattern cycle timing (seconds): starts with original Plasma, then cycles Rangoli, Stained Glass, Kaleidoscope, Modern Art
+  patternCycleSeconds: 20,
+  patternTransitionSeconds: 2.5,
 
-  // Alternate 1-4 color stops to smoothly transition toward and back (hot pink hues)
-  altColors: ['#290e26', '#9e1966', '#ff2e93', '#ffd1eb'],
+  // Palette cycle timing (seconds): starts with site cyan-teal, then cycles curated palettes
+  paletteCycleSeconds: 22,
+  paletteTransitionSeconds: 3.0,
+
+  // Curated 4-stop color palettes interpolated smoothly across cycles
+  palettes: [
+    // Original Portfolio Cyan-Teal
+    ['#16102b', '#0f5c63', '#47ffdd', '#c7fff4'],
+    // Jewel Stained Glass (ruby, sapphire, emerald, gold)
+    ['#6b1026', '#16468c', '#118a62', '#f4c430'],
+    // Festive Rangoli (marigold, magenta, turquoise, saffron)
+    ['#d95300', '#d81b60', '#00acc1', '#ffca28'],
+    // Bauhaus Primary (crimson, cobalt, ochre, cream)
+    ['#b71c1c', '#1565c0', '#d49b1a', '#f5efe0'],
+    // Iridescent Neon (violet, teal, cyan, hot pink)
+    ['#3b1245', '#0f6e75', '#47ffdd', '#ff2e93'],
+  ],
+
+  // Fallback 1-4 color stops if `palettes` is empty
+  colors: ['#16102b', '#0f5c63', '#47ffdd', '#c7fff4'],
 
   // Near-black tint of the glyph color (also used as the non-WebGL fallback)
   bg: '#04090a',
@@ -16,7 +35,7 @@ export const ASCII_PLASMA_CONFIG = {
   bgAlpha: 1,
 
   // Animation speed multiplier (0.05-2)
-  speed: 0.35,
+  speed: 0.48,
 
   // Grid cell size in CSS pixels (8-36)
   cellSize: 16,
@@ -24,7 +43,7 @@ export const ASCII_PLASMA_CONFIG = {
   // Number of quantized ASCII brightness levels (3-10)
   levels: 9,
 
-  // Spatial plasma scale; lower = larger shapes (0.5-4)
+  // Spatial pattern scale; lower = larger shapes (0.5-4)
   scale: 1.2,
 
   // Phosphor glow intensity (0-1)
@@ -33,7 +52,7 @@ export const ASCII_PLASMA_CONFIG = {
   // Subtle idle-terminal flicker intensity (0-1)
   flicker: 0.25,
 
-  // Plasma contrast (0.5-2.5)
+  // Pattern contrast (0.5-2.5)
   contrast: 1.3,
 
   // CRT scanlines intensity (0-1)

@@ -1,0 +1,230 @@
+.tuning-outlines-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.tuning-zone-outline {
+  position: fixed;
+  border: 1.5px dashed rgba(71, 255, 221, 0.7);
+  background: rgba(71, 255, 221, 0.05);
+  pointer-events: auto;
+  cursor: move;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.tuning-zone-outline.is-selected {
+  border-color: #ff2e93;
+  background: rgba(255, 46, 147, 0.08);
+}
+
+.tuning-zone-outline.is-circle {
+  border-radius: 50%;
+}
+
+.tuning-zone-label {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 1px 5px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.tuning-zone-resize {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  background: #47ffdd;
+  border: 1px solid #04090a;
+  border-radius: 2px;
+  cursor: nwse-resize;
+  pointer-events: auto;
+}
+
+.tuning-panel {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 340px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  z-index: 9500;
+  background: rgba(8, 12, 14, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(71, 255, 221, 0.35);
+  border-radius: 8px;
+  padding: 12px;
+  color: #e8f5f2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.tuning-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tuning-header h3 {
+  margin: 0;
+  font-size: 12px;
+  color: #47ffdd;
+}
+
+.tuning-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tuning-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tuning-btn:hover {
+  border-color: #47ffdd;
+  color: #47ffdd;
+}
+
+.tuning-btn.danger:hover {
+  border-color: #ff4757;
+  color: #ff4757;
+}
+
+.tuning-spectrum {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  height: 76px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.spectrum-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+}
+
+.spectrum-bar-wrap {
+  width: 100%;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.spectrum-bar-fill {
+  width: 100%;
+  background: linear-gradient(to top, #0f5c63, #47ffdd);
+  transition: height 40ms linear;
+}
+
+.spectrum-thresh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: #ff2e93;
+  pointer-events: none;
+}
+
+.spectrum-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 3px;
+}
+
+.tuning-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tuning-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tuning-row label {
+  color: rgba(255, 255, 255, 0.78);
+  flex-shrink: 0;
+}
+
+.tuning-row input[type='range'] {
+  flex: 1;
+  accent-color: #47ffdd;
+}
+
+.tuning-row select,
+.tuning-row input[type='text'],
+.tuning-row input[type='number'] {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.tuning-val {
+  min-width: 34px;
+  text-align: right;
+  color: #47ffdd;
+}
+
+.tuning-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.tuning-tab {
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ccc;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.tuning-tab.active {
+  border-color: #47ffdd;
+  color: #47ffdd;
+  background: rgba(71, 255, 221, 0.12);
+}

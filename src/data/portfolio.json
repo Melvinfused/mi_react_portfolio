@@ -2,10 +2,6 @@
   "bio": {
     "intro1": "I'm Melvin Francy, an IMCA postgraduate focused on Linux systems, computer hardware, and system administration. I have hands-on experience deploying, securing, and troubleshooting services on on-premise Linux servers and AWS EC2—configuring DNS, Nginx reverse proxies, HTTPS, health checks, and resolving production upload failures.",
     "intro2": "Alongside server administration, I work hands-on with PC hardware—assembling full systems (CPU, RAM, motherboard, PSU, cooler, GPU, and cabling), troubleshooting components, configuring BIOS/UEFI, partitioning disks, and installing Windows and Linux—and I build personal development projects as a supporting interest.",
-    "hardware": [
-      "Full Gaming PC assembly: CPU, RAM, motherboard, PSU, cooler, GPU, and internal cabling",
-      "Hardware troubleshooting, BIOS/UEFI configuration, disk partitioning, and Windows & Linux OS installation"
-    ],
     "experience": [
       {
         "role": "DevOps Intern",
@@ -119,7 +115,8 @@
       }
     ],
     "techSkills": [
-      "Operating Systems & Administration: Linux administration, Bash scripting, SSH, on-premise and cloud server deployment, Windows",
+      "Operating Systems & Administration: Linux administration, Bash scripting, SSH, on-premise and cloud server deployment, Windows, Disk Partitioning, Windows OS Installation, Linux OS Installation",
+      "Hardware: PC building, CPU, RAM, Graphics Card, PSU, HDD/SSD, Cooler & Fans, Thermal Paste, PC Servicing, Hardware Troubleshooting, BIOS/UEFI Configuration",
       "Networking & Security: DNS, HTTPS/TLS (Certbot, Let's Encrypt), Nginx reverse proxy, VPN, firewalls, Azure NSG, AWS VPC and ALB",
       "Monitoring & Reliability: Dozzle log monitoring, container health checks, restart policies, versioned releases, rollback and incident response, Prometheus and Grafana (basic exposure)",
       "Containers & Automation: Docker, Docker Compose, Bash, Python, GitHub Actions, Jenkins",
